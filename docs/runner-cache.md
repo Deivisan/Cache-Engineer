@@ -84,7 +84,26 @@ Rates from `modal billing rates`: CPU `$0.1419/core/hour`, memory `$0.024/GiB/ho
 - **Budget guard/ledger**: the local ledger was empty for webhook-launched jobs, so it cannot enforce the $25/month guard on that path. Reconcile with `modal billing report --json`; keep the ledger for CLI-launched estimates only.
 - **Smoke before heavy**: run `preflight` (and verify-only when build outputs exist) before a full cold run; run one full run per recipe; keep logs and receipts in the cache; never auto-retry. Verify byte differences against a reference are recorded as forensic findings, not physical test results.
 
-## 5. Data files
+## 5. Incremental cache warming and partial builds
+
+- **Pattern**: build the cache in phases (preflight, sync, _config, core, vendor, verify) across separate runs or a smaller sandbox (8/16 vCPU), then reuse the same Volume for the final run.
+- **Requirements**: same recipe, config, toolchain, and paths (content-addressed cache keys); a persistent Volume shared by all runs; **one writer per Volume/project**.
+- **Single writer**: two sandboxes writing the same workspace/Bazel output directory can corrupt ccache/Bazel state. The webhook pool `max_concurrent=2` is for light jobs; serialize heavy builds (`max_concurrent=1` or a separate pool). Never run two heavy builds against the same Volume concurrently.
+- **Local PC vs Volume**: a local PC cache is not interchangeable with a Modal Volume (paths and toolchain differ). Do not merge directly; use ccache/Bazel export/import plus fingerprint verification, and treat a PC-warmed cache as untrusted until imported and verified.
+- **Measured example (2026-12-27, source patch)**: a pstore source patch on kernel 6.6 reused most cached actions but still rebuilt core (~296.6 s) + config (~71.8 s) + vendor (longer than the 50.2 s warm vendor). Source patches invalidate only affected actions but still cost more than a pure warm rebuild; the ~33 min vendor phase is cold-only and is not required on a warm path.
+
+| Phase | Warm rebuild | Source-patch run |
+|---|---:|---:|
+| preflight | 1.1 s | not separately reported |
+| sync | 13.3 s | not separately reported |
+| _config | 34.5 s | ~71.8 s |
+| core | 26.5 s | ~296.6 s |
+| vendor | 50.2 s | > 50 s (still running) |
+| verify | 2.7 s | not separately reported |
+
+- **Smaller-sandbox prewarm**: 8 CPU / 32 GiB ($1.90/h) or 16 CPU / 64 GiB ($3.81/h) can fill cache cheaper than 32/128; validate with per-phase timings before adopting.
+
+## 6. Data files
 
 - `data/runner/runs-20261227.json` - sanitized run list with duration, cost, status, phases, and notes.
 - `data/runner/cost-model.json` - Modal rates, presets, derived shapes, billing resource proof, and budget notes.

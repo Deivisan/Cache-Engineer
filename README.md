@@ -23,6 +23,7 @@ Caching is usually treated as a switch ("enable cache"). In practice it is an en
 | [docs/llm-cache.md](docs/llm-cache.md) | LLM/AI cache measurements (prompt cache tokens, hit ratios, provider quota) and engineering patterns. |
 | [docs/runner-cache.md](docs/runner-cache.md) | Build-runner cache architecture, cold vs warm measurements, Modal cost model, cache invalidation and lessons. |
 | [docs/ideas-and-roadmap.md](docs/ideas-and-roadmap.md) | Cross-cutting backlog: ideas, status (measured/proposed) and next experiments. |
+| [docs/coordination.md](docs/coordination.md) | Shared Modal account coordination: separate cache volumes, single writer, billing-led budget. |
 | [data/llm/](data/llm/) | Sanitized token/cache measurements and quota snapshots. |
 | [data/runner/](data/runner/) | Sanitized run timings, cost model, billing aggregates and cache layout. |
 

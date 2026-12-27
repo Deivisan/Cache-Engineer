@@ -34,6 +34,9 @@ cache telemetry/budget. Status values: measured (observed in data) or proposed
 | Eviction/GC policy | Volume fills up (inode limits) | measured | Set retention; test 500k inode limit (v1 vs v2) |
 | Snapshot/restore of warm volumes | Rebuild after volume loss | proposed | Snapshot warm volume; restore and time build |
 | Cache-aware scheduling | Heavy builds contend with cache fill | proposed | Schedule prewarm off-peak; avoid concurrent heavy |
+| Incremental cache warming / partial builds | Cold runs dominate spend; cache must exist before user runs | measured | Split preflight/sync/_config/core/vendor/verify across runs; reuse one Volume; record per-phase receipts |
+| Single writer per cache Volume | Concurrent heavy builds corrupt ccache/Bazel state | measured | Serialize heavy builds; keep webhook max_concurrent=2 for light jobs only |
+| Local PC cache != Modal Volume | Mixing incompatible caches (paths/toolchain) | proposed | Use ccache/Bazel export/import + fingerprint verify before reuse |
 | Fail cheap phases first | Pay for full build then fail | measured | Smoke-test config/preflight before core build |
 | Measure cold and warm separately | Cache value unproven | measured | Always report both; gate on warm cost |
 
@@ -45,3 +48,15 @@ cache telemetry/budget. Status values: measured (observed in data) or proposed
 | Billing resource reports | Cost surprises | measured | Monthly cost per cache + project |
 | Quota-aware orchestration | Weekly limit halts fastest provider | measured | Route around exhausted windows; wait vs switch |
 | Concurrency limits per provider | 429 under load | measured | Cap workers per provider; backoff on 429 |
+
+
+## Shared Modal account coordination
+
+Projects 6.6 and 7.3 share one Modal account and its monthly credit (about US$30/month).
+
+| Idea | Problem it solves | Status | Next experiment |
+|---|---|---|---|
+| Separate cache Volumes per owner | Cross-owner cache misuse and cleanup | proposed | One Volume per owner/project namespace; never mount or clean the other owner's Volume |
+| Billing-led budget (`modal billing report/summary`) | Local ledger/teto is not an invoice | measured | Reconcile real spend before bursts; record monthly aggregates |
+| Single writer per Volume | Concurrent heavy builds corrupt shared cache | measured | Serialize heavy builds; keep `max_concurrent=2` for light jobs only |
+| Shared credit awareness | One project can exhaust shared credit | proposed | Sum real spend via billing report before bursts; per-project cost report |
