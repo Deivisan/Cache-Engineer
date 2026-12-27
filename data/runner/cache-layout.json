@@ -1,0 +1,105 @@
+{
+  "schema": "cache-engineer/cache-layout/v1",
+  "date": "2026-12-27",
+  "volume": {
+    "name": "rodin_ci-cache",
+    "version": 2,
+    "mount_path": "/cache",
+    "note": "Volume v1 has a hard limit of 500,000 inodes (ENOSPC despite free space); v2 has no file-count limit."
+  },
+  "global_paths": {
+    "ccache": {
+      "path": "/cache/ccache",
+      "env": "CCACHE_DIR",
+      "max_size": "20G"
+    },
+    "xdg_cache": {
+      "path": "/cache/xdg",
+      "env": "XDG_CACHE_HOME"
+    },
+    "work": {
+      "path": "/cache/work"
+    }
+  },
+  "project_namespace": {
+    "name": "rodin-full166",
+    "root": "/cache/rodin-full166",
+    "paths": {
+      "recipe": "/cache/rodin-full166/recipe",
+      "src": "/cache/rodin-full166/src",
+      "kleaf_out": "/cache/rodin-full166/kleaf-out",
+      "kleaf_bazel_cache": "/cache/rodin-full166/kleaf-bazel-cache",
+      "logs": "/cache/rodin-full166/logs",
+      "receipt": "/cache/rodin-full166/receipt.json",
+      "verify": "/cache/rodin-full166/verify.json"
+    },
+    "exported_candidate_artifacts": "/cache/rodin-full166/candidate-166"
+  },
+  "recipe_checkout": {
+    "sparse": true,
+    "sparse_path": "ci/rodin/",
+    "required_files": [
+      "ci/rodin/full166/build.py",
+      "ci/rodin/rodin_image_config.py"
+    ],
+    "pinned_by": "commit",
+    "candidate_commit": "4b622df6da974cbe34ced053c10cdb7795099755",
+    "note": "Sparse checkout must include the ci/rodin/ parent directory; a full166-only checkout broke verify fingerprint imports."
+  },
+  "workspace": {
+    "path": "/cache/rodin-full166/src",
+    "projects": 37,
+    "pinned": true
+  },
+  "phases": [
+    {
+      "name": "preflight",
+      "purpose": "free space >=30 GiB and recipe/cache sanity",
+      "warm_wall_s": 1.1
+    },
+    {
+      "name": "sync",
+      "purpose": "shallow fetch by SHA + 4 patches + overlay",
+      "warm_wall_s": 13.3
+    },
+    {
+      "name": "_config",
+      "purpose": "kernel config and Kleaf config",
+      "warm_wall_s": 34.5
+    },
+    {
+      "name": "core",
+      "purpose": "core kernel build",
+      "warm_wall_s": 26.5
+    },
+    {
+      "name": "vendor",
+      "purpose": "vendor modules (1012 expected)",
+      "warm_wall_s": 50.2
+    },
+    {
+      "name": "verify",
+      "purpose": "SHA-256 gate, 14 required config symbols, module inventory",
+      "warm_wall_s": 2.7
+    }
+  ],
+  "jobs": {
+    "default": 32,
+    "max": 64,
+    "meaning": "Bazel threads, not vCPU"
+  },
+  "warm_receipt": {
+    "elapsed_s": 128.4,
+    "recipe_commit": "4b622df6da974cbe34ced053c10cdb7795099755",
+    "candidate": true,
+    "hw": 0,
+    "physical_test": "NOT_TESTED",
+    "staging_modules": 1012,
+    "gate_pass": true
+  },
+  "concurrency": {
+    "heavy_builds_serialized": true,
+    "webhook_max_concurrent": 2,
+    "idle_timeout_s": 3600
+  }
+}

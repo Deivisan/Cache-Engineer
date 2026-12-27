@@ -1,0 +1,80 @@
+{
+  "schema": "cache-engineer.llm.token-cache.v1",
+  "measured_on": "2026-12-27",
+  "timezone": "UTC",
+  "source": "OpenCode local session accounting (SQLite, read-only); aggregates only; no message content",
+  "definitions": {
+    "input_tokens": "Provider input tokens excluding cache_read",
+    "cache_read_tokens": "Tokens served from provider prompt cache",
+    "non_cache_total_tokens": "input + output + reasoning",
+    "cache_hit_share": "cache_read / (input + cache_read)"
+  },
+  "sessions": [
+    {
+      "provider_model": "opencode-go/beam-contributor",
+      "sessions": 39,
+      "window_utc": "04:09-07:20",
+      "input_tokens": 1955480,
+      "output_tokens": 344091,
+      "reasoning_tokens": 138526,
+      "cache_read_tokens": 65280320,
+      "non_cache_total_tokens": 2438097,
+      "cache_hit_share": 0.9709
+    },
+    {
+      "provider_model": "kilo/reflection/beam-contributor",
+      "sessions": 9,
+      "window_utc": "after rate limit",
+      "input_tokens": 1084301,
+      "output_tokens": 142811,
+      "reasoning_tokens": 76990,
+      "cache_read_tokens": 34950976,
+      "non_cache_total_tokens": 1304102,
+      "cache_hit_share": 0.9699
+    },
+    {
+      "provider_model": "openkodo/beam-1.0-contributor",
+      "sessions": 1,
+      "window_utc": "after rate limit",
+      "input_tokens": 274435,
+      "output_tokens": 16284,
+      "reasoning_tokens": 11230,
+      "cache_read_tokens": 7563264,
+      "non_cache_total_tokens": 301949,
+      "cache_hit_share": 0.965
+    }
+  ],
+  "weekly": {
+    "since": "2026-12-21",
+    "sessions": 356,
+    "input_tokens": 6780372,
+    "output_tokens": 593466,
+    "reasoning_tokens": 459479,
+    "non_cache_total_tokens": 7833317,
+    "cache_read_tokens": 108904832,
+    "cache_hit_share": 0.9406,
+    "note": "Shared quota with other agents; ArchBeam/beam-contributor only"
+  },
+  "quota": {
+    "provider": "opencode-go",
+    "measured_on": "2026-12-27",
+    "rolling_percent": 0,
+    "weekly_percent": 100,
+    "weekly_reset": "2026-12-28T00:00Z",
+    "monthly_percent": 56,
+    "monthly_reset": "2027-01-15",
+    "plan_usd_per_month": 10,
+    "allowance_usd": 100,
+    "windows": {
+      "5h": "20%",
+      "week": "50%",
+      "month": "100%"
+    }
+  },
+  "notes": [
+    "DB tokens_input does not include cache_read; cache fields are separate.",
+    "Provider prompt caching dominates input volume; output/reasoning are uncached.",
+    "Quota shared across agents and models.",
+    "No raw prompts or message content included."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "cache-engineer/cost-model/v1",
+  "date": "2026-12-27",
+  "currency": "USD",
+  "rates": {
+    "cpu_usd_per_core_hour": 0.1419,
+    "memory_usd_per_gib_hour": 0.024,
+    "source": "modal billing rates"
+  },
+  "formula": "cost_usd = hours * (cpu_cores * 0.1419 + memory_gib * 0.024)",
+  "presets": {
+    "swarm": {
+      "cpu": 4,
+      "memory_gib": 8,
+      "timeout_s": 900,
+      "configured_usd_per_hour": 0.95,
+      "rate_derived_usd_per_hour": 0.7596,
+      "max_cost_usd_configured": 0.2375,
+      "max_cost_usd_derived": 0.1899
+    },
+    "heavy": {
+      "cpu": 32,
+      "memory_gib": 128,
+      "timeout_s": 1800,
+      "configured_usd_per_hour": 7.62,
+      "rate_derived_usd_per_hour": 7.6128,
+      "max_cost_usd_derived": 3.8064
+    },
+    "kernel64": {
+      "cpu": 32,
+      "memory_gib": 128,
+      "timeout_s": 7200,
+      "configured_usd_per_hour": 7.62,
+      "rate_derived_usd_per_hour": 7.6128,
+      "max_cost_usd_derived": 15.2256
+    }
+  },
+  "derived_shapes": [
+    {
+      "cpu": 4,
+      "memory_gib": 8,
+      "usd_per_hour": 0.7596
+    },
+    {
+      "cpu": 8,
+      "memory_gib": 32,
+      "usd_per_hour": 1.9032
+    },
+    {
+      "cpu": 16,
+      "memory_gib": 64,
+      "usd_per_hour": 3.8064
+    },
+    {
+      "cpu": 32,
+      "memory_gib": 128,
+      "usd_per_hour": 7.6128
+    }
+  ],
+  "jobs": {
+    "default": 32,
+    "max": 64,
+    "meaning": "Bazel thread count; not vCPU count"
+  },
+  "billing_resource_proof": {
+    "app": "rodin_ci-runner-modal",
+    "cpu_cost_usd": 8.64592739,
+    "memory_cost_usd": 5.79861456,
+    "network_egress_usd": 0.00093066,
+    "cpu_core_hours": 60.93,
+    "memory_gib_hours": 241.61,
+    "gib_per_core": 3.97,
+    "inferred_shape": "32 vCPU / 128 GiB",
+    "sandbox_hours": 1.904,
+    "sandbox_minutes": 114.2,
+    "notes": "CPU cost / rate = 60.93 core-hours; memory cost / rate = 241.61 GiB-hours; ratio ~4 GiB/core."
+  },
+  "measured_run_costs": [
+    {
+      "id": "cold-baseline",
+      "duration_s": 2522,
+      "cost_usd": 5.33
+    },
+    {
+      "id": "cold-candidate",
+      "duration_s": 2546,
+      "cost_usd": 5.38
+    },
+    {
+      "id": "verify-only",
+      "duration_s": 126,
+      "cost_usd": 0.27
+    },
+    {
+      "id": "warm-rebuild",
+      "duration_s": 128.4,
+      "cost_usd": 0.27
+    },
+    {
+      "id": "volume-v1-enospc",
+      "duration_s": 766.2,
+      "cost_usd": 1.62
+    },
+    {
+      "id": "pr617-run1",
+      "duration_s": 330,
+      "cost_usd": 0.7
+    },
+    {
+      "id": "pr617-run2",
+      "duration_s": 187,
+      "cost_usd": 0.4
+    }
+  ],
+  "budget": {
+    "monthly_budget_usd": 25,
+    "guard": "CLI queue checks estimated spend from the local ledger; webhook jobs do not write the local ledger, so modal billing report --json is the source of truth.",
+    "local_ledger_status": "empty for webhook-launched runs"
+  }
+}

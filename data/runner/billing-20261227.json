@@ -1,0 +1,140 @@
+{
+  "schema": "cache-engineer/billing/v1",
+  "date": "2026-12-27",
+  "currency": "USD",
+  "source": "Modal billing exports (sanitized; object IDs and workspace identifiers removed)",
+  "workspace": {
+    "metered_usd": 21.194813,
+    "billing_summary": {
+      "metered_usd": 21.46,
+      "credits_usd": -21.45,
+      "billed_usd": 0.0
+    }
+  },
+  "apps": [
+    {
+      "app": "rodin_ci-runner-modal",
+      "role": "webhook runner app for pool rodin_ci",
+      "total_usd": 14.445508,
+      "by_hour": [
+        {
+          "hour": "2026-12-27T06:00:00",
+          "cost_usd": 3.335851
+        },
+        {
+          "hour": "2026-12-27T07:00:00",
+          "cost_usd": 6.976863
+        },
+        {
+          "hour": "2026-12-27T08:00:00",
+          "cost_usd": 3.824526
+        },
+        {
+          "hour": "2026-12-27T09:00:00",
+          "cost_usd": 0.308267
+        }
+      ],
+      "by_resource": {
+        "cpu_usd": 8.645958,
+        "memory_usd": 5.79862,
+        "network_egress_usd": 0.000931
+      },
+      "by_resource_total_usd": 14.445508,
+      "resource_reconciles_to_total": true
+    },
+    {
+      "app": "rodin-ci-runner",
+      "role": "legacy launcher/queue runner app",
+      "total_usd": 2.3215,
+      "by_hour": [
+        {
+          "hour": "2026-12-27T05:00:00",
+          "cost_usd": 0.636025
+        },
+        {
+          "hour": "2026-12-27T06:00:00",
+          "cost_usd": 1.685475
+        }
+      ],
+      "by_resource": {
+        "cpu_usd": 1.393434,
+        "memory_usd": 0.926937,
+        "network_egress_usd": 0.001129
+      },
+      "by_resource_total_usd": 2.3215,
+      "resource_reconciles_to_total": true
+    },
+    {
+      "app": "rodin-vol-peek",
+      "role": "volume inspection helper",
+      "total_usd": 0.015951,
+      "by_hour": [
+        {
+          "hour": "2026-12-27T06:00:00",
+          "cost_usd": 0.001857
+        },
+        {
+          "hour": "2026-12-27T08:00:00",
+          "cost_usd": 0.004595
+        },
+        {
+          "hour": "2026-12-27T13:00:00",
+          "cost_usd": 0.009499
+        }
+      ],
+      "by_resource": {
+        "cpu_usd": 0.015747,
+        "memory_usd": 0.000198,
+        "network_egress_usd": 6e-06
+      },
+      "by_resource_total_usd": 0.015951,
+      "resource_reconciles_to_total": true
+    },
+    {
+      "app": "another-workspace-app",
+      "role": "another workspace app (not part of this project's CI)",
+      "total_usd": 4.411854,
+      "by_hour": [
+        {
+          "hour": "2026-12-27T04:00:00",
+          "cost_usd": 0.073776
+        },
+        {
+          "hour": "2026-12-27T05:00:00",
+          "cost_usd": 1.727415
+        },
+        {
+          "hour": "2026-12-27T13:00:00",
+          "cost_usd": 1.881659
+        },
+        {
+          "hour": "2026-12-27T14:00:00",
+          "cost_usd": 0.729005
+        }
+      ],
+      "by_resource": {
+        "cpu_usd": 2.679673,
+        "memory_usd": 1.810903,
+        "network_egress_usd": 0.000897
+      },
+      "by_resource_total_usd": 4.491473,
+      "resource_reconciles_to_total": false
+    }
+  ],
+  "session": {
+    "apps": [
+      "rodin_ci-runner-modal",
+      "rodin-ci-runner",
+      "rodin-vol-peek"
+    ],
+    "total_usd": 16.782959,
+    "share_of_workspace_metered": 0.7918
+  },
+  "notes": [
+    "App totals come from the monthly billing export snapshot; hourly buckets come from the daily export.",
+    "The resource export snapshot sums to $21.2744 vs $21.1948 in the app-total export; the $0.0796 delta sits in another-workspace-app resource detail. Runner app resource splits reconcile to their app totals.",
+    "A tiny earlier runner-modal app entry ($0.000035) is merged into rodin_ci-runner-modal.",
+    "another-workspace-app is not part of this project's CI; it is included only to reconcile the workspace total.",
+    "Billing summary: metered $21.46, credits -$21.45, billed $0.00."
+  ]
+}
