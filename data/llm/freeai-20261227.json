@@ -1,0 +1,150 @@
+{
+  "schema": "cache-engineer.llm.freeai.v1",
+  "measured_on": "2026-12-27",
+  "timezone": "BRT (UTC-3)",
+  "source": "FreeAI OpenAI-compatible API (https://www.freeai.com/api/v1), streaming bench, short prompt; aggregates only, no credentials or message content",
+  "docs_claims": {
+    "per_minute_or_daily_request_limits": "none published for token-authenticated API",
+    "daily_token_cap": "none published",
+    "auto_routes_output_budget_default_tokens": 16000,
+    "task_limit_note": "429 task_limit refers to 2 active sandbox tasks, not Chat Completions streams",
+    "endpoints": "GET /v1/models and POST /v1/chat/completions only (no native Responses/Messages)",
+    "retention": "direct free models do not guarantee zero data retention"
+  },
+  "solo_streaming": [
+    {
+      "requested_model": "auto/coding:free",
+      "routed_model": "nemotron-3.5-lightning-free",
+      "ttft_any_s": 0.79,
+      "total_s": 9.83,
+      "completion_tokens": 300,
+      "gen_tok_s": 33.2,
+      "finish": "length"
+    },
+    {
+      "requested_model": "auto/chat:free",
+      "routed_model": "nemotron-3.5-lightning-free",
+      "ttft_any_s": 0.65,
+      "total_s": 8.75,
+      "completion_tokens": 300,
+      "gen_tok_s": 37,
+      "finish": "length"
+    },
+    {
+      "requested_model": "auto/reasoning:free",
+      "routed_model": "nemotron-3.5-lightning-free",
+      "ttft_any_s": 0.86,
+      "total_s": 12.63,
+      "completion_tokens": 300,
+      "gen_tok_s": 25.5,
+      "finish": "length"
+    },
+    {
+      "requested_model": "cheaperinference/beam-contributor",
+      "routed_model": "beam-contributor",
+      "ttft_text_s": 0.91,
+      "total_s": 1.53,
+      "completion_tokens": 145,
+      "gen_tok_s": 199.6,
+      "finish": "stop"
+    },
+    {
+      "requested_model": "cheaperinference/nemotron-3.5-lightning-free",
+      "routed_model": "nemotron-3.5-lightning-free",
+      "ttft_any_s": 0.92,
+      "total_s": 5.84,
+      "completion_tokens": 300,
+      "gen_tok_s": 60.9,
+      "finish": "length"
+    },
+    {
+      "requested_model": "cheaperinference/glyph-cluster",
+      "routed_model": "glyph-cluster",
+      "ttft_text_s": 3.07,
+      "total_s": 3.49,
+      "completion_tokens": 140,
+      "gen_tok_s": 114.5,
+      "finish": "stop"
+    }
+  ],
+  "concurrency_waves_auto_coding": [
+    {
+      "streams": 2,
+      "http_200": 2,
+      "ttft_any_s_range": [
+        0.67,
+        0.98
+      ],
+      "gen_tok_s_range": [
+        44.5,
+        82.2
+      ]
+    },
+    {
+      "streams": 4,
+      "http_200": 4,
+      "ttft_any_s_range": [
+        1.03,
+        1.86
+      ],
+      "gen_tok_s_range": [
+        34.3,
+        69.5
+      ]
+    },
+    {
+      "streams": 8,
+      "http_200": 8,
+      "ttft_any_s_range": [
+        0.57,
+        1.14
+      ],
+      "gen_tok_s_range": [
+        30.3,
+        91.7
+      ]
+    },
+    {
+      "streams": 16,
+      "http_200": 16,
+      "ttft_any_s_range": [
+        0.63,
+        1.22
+      ],
+      "gen_tok_s_range": [
+        21.4,
+        85.4
+      ]
+    }
+  ],
+  "official_leaderboard_2026_12_27": {
+    "measured_at": "2026-12-27T16:30:00Z",
+    "rows": [
+      {
+        "model": "beam-contributor",
+        "ttft_ms_median_24h": 777.5,
+        "availability": "96/96"
+      },
+      {
+        "model": "nemotron-3.5-lightning-free",
+        "ttft_ms_median_24h": 2266,
+        "availability": "95/96"
+      },
+      {
+        "model": "flint-v1.1",
+        "ttft_ms_median_24h": 2030,
+        "availability": "94/96"
+      },
+      {
+        "model": "glyph-cluster",
+        "ttft_ms_median_24h": 2049,
+        "availability": "81/96"
+      }
+    ]
+  },
+  "notes": [
+    "Auto aliases routed every sampled request to nemotron-3.5-lightning-free in this window; check the response model field.",
+    "That routed model spends the output budget on reasoning (finish=length, no text chunk) on short prompts.",
+    "No 429 observed up to 16 simultaneous Chat Completions streams; per-stream generation fell as concurrency rose."
+  ]
+}

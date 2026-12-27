@@ -115,3 +115,32 @@ cache_hit_share = cache_read / (input + cache_read).
   be budgeted.
 - No raw private session content is published; only aggregates and sanitized
   metadata.
+
+## 5. FreeAI measured snapshot (2026-12-27)
+
+Sanitized aggregates only (full bench JSON: `data/llm/freeai-20261227.json`). FreeAI is an
+OpenAI-compatible free gateway (`https://www.freeai.com/api/v1`): model listing + Chat
+Completions only, three routed `auto/*:free` aliases (128k) plus five named
+`cheaperinference/*` free models. Official docs state no per-minute/daily request limits
+and no daily token cap for token-authenticated API use; the `429 task_limit` (two active
+tasks) belongs to the sandbox/task product, not to Chat Completions streams. Direct free
+models do not guarantee zero data retention, and even a named model can fall back to
+another one — always check the `model` field on the response.
+
+Measured streaming (short prompt, 2026-12-27):
+
+| Requested | Routed to | TTFT | Generation | Finish |
+|---|---|---:|---:|---|
+| `auto/coding:free` | nemotron-3.5-lightning-free | 0.79 s (any) | 33 tok/s | length (reasoning) |
+| `auto/chat:free` | nemotron-3.5-lightning-free | 0.65 s (any) | 37 tok/s | length (reasoning) |
+| `auto/reasoning:free` | nemotron-3.5-lightning-free | 0.86 s (any) | 26 tok/s | length (reasoning) |
+| `cheaperinference/beam-contributor` | beam-contributor | 0.91 s (text) | 200 tok/s | stop |
+| `cheaperinference/nemotron-3.5-lightning-free` | nemotron-3.5-lightning-free | 0.92 s (any) | 61 tok/s | length (reasoning) |
+| `cheaperinference/glyph-cluster` | glyph-cluster | 3.07 s (text) | 115 tok/s | stop |
+
+Concurrency waves on `auto/coding:free`: 2, 4, 8 and **16 simultaneous streams all
+returned HTTP 200 with no 429**. TTFT stayed 0.6–1.2 s at 16 streams; per-stream
+generation dropped to 21–85 tok/s (shared upstream capacity). Official leaderboard
+(2026-12-27): beam-contributor median TTFT 777 ms (96/96), glyph-cluster 81/96
+availability. Engineering takeaway: admission is not the bottleneck — routed-model
+capacity and reasoning-budget burn are.
